@@ -111,6 +111,21 @@ button, input, select, textarea { font: inherit; }
 .contact__details small { color: #778294; font-size: 11px; }
 .contact__details strong { margin-top: 3px; color: var(--ink); font-size: 14px; }
 
+.companies-section { padding: 46px 0 50px; overflow: hidden; background: #fff; }
+.companies-section h2 { margin: 0 0 26px; color: var(--ink); text-align: center; font-family: var(--font-display); font-size: 28px; line-height: 1.15; letter-spacing: -.035em; }
+.companies-carousel { overflow: hidden; }
+.companies-carousel__track { display: flex; width: max-content; animation: companies-scroll 8s linear infinite; }
+.companies-carousel__group { display: flex; flex: 0 0 auto; gap: 36px; padding-right: 36px; }
+.company-logo { width: 250px; height: 132px; display: flex; flex: 0 0 250px; align-items: center; justify-content: center; flex-direction: column; gap: 8px; padding: 18px; border: 0; border-radius: 0; background: #fff; }
+.company-logo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 72px; object-fit: contain; }
+.company-logo span { color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; }
+.company-logo .client-logo__image--icafal { max-width: 190px; }
+.company-logo .client-logo__image--noval { width: 58px; height: 58px; }
+.company-logo .client-logo__image--py { max-width: 175px; filter: brightness(0); }
+@keyframes companies-scroll {
+  to { transform: translateX(-25%); }
+}
+
 .footer { padding: 40px 0 18px; background: #09142a; color: #fff; }
 .footer__top { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 20px; padding-bottom: 34px; }
 .footer__top > div:first-child { grid-column: 1 / -1; }
@@ -143,6 +158,8 @@ button, input, select, textarea { font: inherit; }
 
   .services-section { padding: 56px 0 62px; }
   .services-section h2, .technology-section h2, .why-section h2, .contact-section h2 { font-size: 34px; }
+  .companies-section { padding: 52px 0 58px; }
+  .companies-section h2 { font-size: 32px; }
   .services-grid { grid-template-columns: repeat(4, 1fr); }
   .service-card { min-height: 220px; padding: 30px 20px; border-right: 1px solid #ffffff18; border-bottom: 0; }
   .service-card:last-child { border-right: 0; }
@@ -180,4 +197,6 @@ button, input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .companies-carousel__track { animation: none; }
+  .companies-carousel__group[aria-hidden="true"] { display: none; }
 }

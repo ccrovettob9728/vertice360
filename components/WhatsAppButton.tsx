@@ -1,4 +1,4 @@
-const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "56912345678";
+const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "56990859471";
 const message = encodeURIComponent("Hola, quisiera solicitar información sobre los servicios de VÉRTICE 360.");
 
 export function WhatsAppButton() {

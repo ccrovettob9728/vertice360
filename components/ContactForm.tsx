@@ -33,7 +33,7 @@ export function ContactForm() {
         <label>Servicio de interés
           <select name="service" defaultValue="" required>
             <option value="" disabled>Selecciona un servicio</option>
-            <option>Guardias de seguridad</option>
+            <option>Guardias de seguridad para obras de construcción</option>
             <option>Seguridad corporativa e industrial</option>
             <option>Condominios y comunidades</option>
             <option>Supervisión móvil y rondas</option>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowUpRight, BadgeCheck, Building2, Cctv,
   Headset, MapPin, MonitorCog, RadioTower, ShieldCheck, Siren, Users
@@ -22,6 +23,12 @@ const technology = [
   { icon: Cctv, title: "Cámaras de Vigilancia", text: "Cobertura estratégica con evaluación del entorno." },
   { icon: MonitorCog, title: "Centro de Control", text: "Supervisión centralizada y trazabilidad operativa." },
   { icon: RadioTower, title: "Monitoreo 360°", text: "Información de terreno y alertas en tiempo real." },
+];
+
+const companies = [
+  { name: "Icafal", logo: "/client-logos/icafal.png", width: 827, height: 318, className: "client-logo__image--icafal" },
+  { name: "Inmobiliaria Noval", logo: "/client-logos/inmobiliaria-noval.png", width: 300, height: 300, className: "client-logo__image--noval" },
+  { name: "Inmobiliaria PY", logo: "/client-logos/inmobiliaria-py.svg", width: 190, height: 64, className: "client-logo__image--py" },
 ];
 
 export default function Home() {
@@ -78,14 +85,13 @@ export default function Home() {
           <div className="hero__scroll-fade" aria-hidden="true" />
           <div className="container hero__content">
             <div className="hero__copy">
-              <h1>Vértice 360   Seguridad<br />Privada Integral</h1>
+              <h1>Vértice 360  Seguridad<br />Privada Integral</h1>
               <p className="hero__lead">Protección, control y visión integral para su empresa y tranquilidad.</p>
               <div className="hero__actions">
                 <Link className="button button--gold" href="#contacto">Contratar Servicios</Link>
               </div>
             </div>
           </div>
-          <div className="hero__dots" aria-hidden="true"><button className="active" /><button /><button /></div>
         </section>
 
         <section className="services-section" id="servicios">
@@ -142,9 +148,33 @@ export default function Home() {
               <ContactForm />
               <div className="contact__details">
                 <div><MapPin size={24} /><span><small>Ubicación</small><strong>La Serena / Santiago, Chile</strong></span></div>
-                <div><Headset size={24} /><span><small>Teléfono</small><strong>+56 2 2345 6789</strong></span></div>
+                <div><Headset size={24} /><span><small>Teléfono / WhatsApp</small><strong>+56 9 9085 9471</strong></span></div>
                 <div><ArrowUpRight size={24} /><span><small>Email</small><strong>contacto@vertice360.cl</strong></span></div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="companies-section" aria-labelledby="companies-title">
+          <div className="companies-carousel">
+            <div className="companies-carousel__track">
+              {[0, 1, 2, 3].map((group) => (
+                <div className="companies-carousel__group" key={group} aria-hidden={group > 0}>
+                  {companies.map((company) => (
+                    <div className="company-logo" key={company.name}>
+                      <Image
+                        className={company.className}
+                        src={company.logo}
+                        width={company.width}
+                        height={company.height}
+                        sizes="190px"
+                        alt={group === 0 ? company.name : ""}
+                      />
+                      <span>{company.name}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </section>
