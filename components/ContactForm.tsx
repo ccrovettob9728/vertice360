@@ -42,7 +42,7 @@ export function ContactForm() {
           </select>
         </label>
       </div>
-      <label>Cuéntanos qué necesitas<textarea name="message" rows={4} placeholder="Describe brevemente tu instalación o necesidad de seguridad..." /></label>
+      <label>Cuéntanos qué necesitas<textarea name="message" rows={4} placeholder="Describe brevemente tu instalación o necesidad de seguridad" /></label>
       <button className="button button--copper" type="submit">Enviar solicitud <ArrowUpRight size={17} /></button>
       {sent && <p className="form-note" role="status"><CheckCircle2 size={16} /> Se abrirá tu aplicación de correo para completar el envío.</p>}
       <p className="form-legal">Al enviar, autorizas el uso de estos datos únicamente para responder tu solicitud comercial.</p>
