@@ -19,13 +19,23 @@ Abre http://localhost:3000.
 
 ## Antes de publicar
 
-1. Edita `app/layout.tsx` y `app/sitemap.ts` para reemplazar `www.tudominio.cl` por el dominio real.
-2. Configura `.env.local` con el teléfono de WhatsApp y correo comercial reales.
-3. Reemplaza el isotipo SVG provisional de `components/Brand.tsx` por el logotipo vectorial oficial.
-4. Revisa y reemplaza las fotografías de Unsplash por fotografías propias o con licencia adecuada.
-5. Revisa con la empresa las afirmaciones de acreditación, cobertura y cumplimiento normativo antes de publicarlas.
-6. Conecta el formulario a un backend, CRM o servicio de formularios. Actualmente prepara un correo mediante `mailto:`; no almacena ni envía datos a un servidor.
-7. Actualiza los datos estructurados y crea Google Search Console para el dominio definitivo.
+1. Configura `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER` y `NEXT_PUBLIC_CONTACT_EMAIL` en `.env.local` para desarrollo. En Cloudflare Pages, configura esas variables en los ajustes de entorno de compilación del proyecto.
+2. Reemplaza el isotipo SVG provisional de `components/Brand.tsx` por el logotipo vectorial oficial.
+3. Revisa y reemplaza las fotografías de Unsplash por fotografías propias o con licencia adecuada.
+4. Revisa con la empresa las afirmaciones de acreditación, cobertura y cumplimiento normativo antes de publicarlas.
+5. Conecta el formulario a un backend, CRM o servicio de formularios. Actualmente prepara un correo mediante `mailto:`; no almacena ni envía datos a un servidor.
+6. Actualiza los datos estructurados y crea Google Search Console para el dominio definitivo.
+
+## Publicar en Cloudflare Pages
+
+Este sitio se exporta como archivos estáticos en `out/`; no requiere Workers ni OpenNext.
+
+1. En Cloudflare, crea un proyecto de **Pages** y conecta el repositorio GitHub.
+2. Usa `npm run build` como comando de compilación y `out` como directorio de salida.
+3. Agrega las variables públicas de `.env.example` en la configuración de compilación del proyecto Pages. Next.js las incorpora al generar los archivos estáticos.
+4. En el proyecto Pages, abre **Custom domains** y agrega tu dominio.
+
+También puedes probar localmente con `npm run preview` o publicar desde la terminal con `npm run deploy` después de crear el proyecto Pages `vertice360-landing` y autenticar Wrangler con `npx wrangler login`.
 
 ## Estructura
 
@@ -45,5 +55,5 @@ La propuesta se basa en el dossier comercial entregado de VÉRTICE 360. La empre
 npm run dev
 npm run lint
 npm run build
-npm start
+npm run preview
 ```
