@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowUpRight, BadgeCheck, Building2, Cctv,
-  Headset, MapPin, MonitorCog, RadioTower, ShieldCheck, Siren, Users
+  ArrowUpRight, BadgeCheck, Cctv, Fingerprint,
+  Headset, MapPin, MonitorCog, RadioTower, ShieldCheck, Siren
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
@@ -13,10 +13,10 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Brand } from "@/components/Brand";
 
 const services = [
-  { icon: ShieldCheck, title: "Guardias de Seguridad", text: "Personal preparado bajo criterios éticos y técnicos para control de accesos y resguardo." },
-  { icon: Building2, title: "Seguridad Corporativa", text: "Protección integral para empresas, instalaciones industriales y recintos críticos." },
-  { icon: Users, title: "Control de Accesos", text: "Gestión profesional de entradas, visitas y permanencia de personas." },
+  { icon: ShieldCheck, title: "Guardias de Seguridad OS10", text: "Protección, control y vigilancia integral con personal preparado y acreditado para resguardar personas e instalaciones." },
+  { icon: Fingerprint, title: "Control de Accesos", text: "Gestión profesional de entradas, visitas y permanencia de personas, con procedimientos claros y ordenados." },
   { icon: RadioTower, title: "Supervisión y Monitoreo 24/7", text: "Vigilancia continua, rondas y respuesta oportuna ante novedades." },
+  { icon: Cctv, title: "Cámaras y Tecnología", text: "Apoyo tecnológico para una supervisión más completa y una respuesta oportuna ante cada situación." },
 ];
 
 const technology = [
