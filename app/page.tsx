@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowUpRight, BadgeCheck, Cctv, Fingerprint,
+  ArrowLeft, ArrowUpRight, BadgeCheck, Cctv, ChevronLeft, ChevronRight, Fingerprint,
   Headset, MapPin, MonitorCog, RadioTower, ShieldCheck, Siren
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -13,10 +13,34 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Brand } from "@/components/Brand";
 
 const services = [
-  { icon: ShieldCheck, title: "Guardias de Seguridad OS10", text: "Protección, control y vigilancia integral con personal preparado y acreditado para resguardar personas e instalaciones." },
-  { icon: Fingerprint, title: "Control de Accesos", text: "Gestión profesional de entradas, visitas y permanencia de personas, con procedimientos claros y ordenados." },
-  { icon: RadioTower, title: "Supervisión y Monitoreo 24/7", text: "Vigilancia continua, rondas y respuesta oportuna ante novedades." },
-  { icon: Cctv, title: "Cámaras y Tecnología", text: "Apoyo tecnológico para una supervisión más completa y una respuesta oportuna ante cada situación." },
+  {
+    icon: ShieldCheck,
+    title: "Guardias de Seguridad OS10",
+    text: "Protección, control y vigilancia integral con personal preparado y acreditado.",
+    detail: "Personal de seguridad preparado para el resguardo de personas e instalaciones, con presencia preventiva y apoyo en el control diario de cada recinto.",
+    image: "/services/guardias.jpg",
+  },
+  {
+    icon: Fingerprint,
+    title: "Control de Accesos",
+    text: "Gestión profesional de entradas, visitas y permanencia de personas.",
+    detail: "Procedimientos ordenados para gestionar ingresos, visitas y circulación de personas, de acuerdo con las necesidades de cada instalación.",
+    image: "/services/accesos.jpg",
+  },
+  {
+    icon: RadioTower,
+    title: "Supervisión y Monitoreo 24/7",
+    text: "Vigilancia continua, rondas y respuesta oportuna ante novedades.",
+    detail: "Supervisión continua y rondas preventivas para mantener visibilidad de la operación y responder oportunamente ante novedades.",
+    image: "/services/monitoreo.jpg",
+  },
+  {
+    icon: Cctv,
+    title: "Cámaras y Tecnología",
+    text: "Apoyo tecnológico para una supervisión más completa y oportuna.",
+    detail: "Tecnología de vigilancia y monitoreo como apoyo a la operación de seguridad, con cobertura estratégica y evaluación del entorno.",
+    image: "/services/camaras.jpg",
+  },
 ];
 
 const technology = [
@@ -33,6 +57,17 @@ const companies = [
 
 export default function Home() {
   const heroRef = useRef<HTMLElement>(null);
+  const [activeService, setActiveService] = useState<number | null>(null);
+  const serviceBackButtonRef = useRef<HTMLButtonElement>(null);
+  const serviceButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const previousActiveService = useRef<number | null>(null);
+
+  useEffect(() => {
+    const previousService = previousActiveService.current;
+    if (activeService !== null && previousService === null) serviceBackButtonRef.current?.focus();
+    if (activeService === null && previousService !== null) serviceButtonRefs.current[previousService]?.focus();
+    previousActiveService.current = activeService;
+  }, [activeService]);
 
   useEffect(() => {
     let frame = 0;
@@ -96,18 +131,109 @@ export default function Home() {
 
         <section className="services-section" id="servicios">
           <div className="container">
-            <h2>Nuestros Servicios</h2>
-            <div className="services-grid">
-              {services.map((service) => {
+            <h2 hidden={activeService !== null}>Nuestros Servicios</h2>
+            <div className="services-grid" hidden={activeService !== null}>
+              {services.map((service, index) => {
                 const Icon = service.icon;
+                const isActive = activeService === index;
                 return (
-                  <article className="service-card" key={service.title}>
-                    <Icon size={34} strokeWidth={1.35} />
-                    <h3>{service.title}</h3>
-                    <p>{service.text}</p>
+                  <article className={`service-card${isActive ? " service-card--active" : ""}`} key={service.title}>
+                    <button
+                      className="service-card__button"
+                      type="button"
+                      ref={(element) => { serviceButtonRefs.current[index] = element; }}
+                      aria-controls="service-detail"
+                      aria-expanded={isActive}
+                      aria-pressed={isActive}
+                      onClick={() => setActiveService(isActive ? null : index)}
+                    >
+                      <span className="service-card__image" style={{ backgroundImage: `url("${service.image}")` }} aria-hidden="true" />
+                      <span className="service-card__content">
+                        <Icon size={34} strokeWidth={1.35} aria-hidden="true" />
+                        <span className="service-card__title" role="heading" aria-level={3}>{service.title}</span>
+                        <span className="service-card__description">{service.text}</span>
+                        <span className="service-card__hint">Ver servicio <ArrowUpRight size={15} aria-hidden="true" /></span>
+                      </span>
+                    </button>
                   </article>
                 );
               })}
+            </div>
+            <div className="service-detail" id="service-detail" hidden={activeService === null} aria-live="polite">
+              {activeService !== null && (() => {
+                const service = services[activeService];
+                return (
+                  <div className="service-detail__frame">
+                    <button
+                      className="service-detail__arrow service-detail__arrow--previous"
+                      type="button"
+                      aria-label="Servicio anterior"
+                      onClick={() => setActiveService((current) => current === null ? null : (current + services.length - 1) % services.length)}
+                    >
+                      <ChevronLeft size={25} aria-hidden="true" />
+                    </button>
+                    <div className="service-detail__panel">
+                      <div className="service-detail__visual">
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          width={1200}
+                          height={800}
+                          sizes="(min-width: 701px) 42vw, 100vw"
+                        />
+                        <span>VÉRTICE 360 · SERVICIOS</span>
+                      </div>
+                      <div className="service-detail__content">
+                        <div className="service-detail__topline">
+                          <button
+                            className="service-detail__back"
+                            type="button"
+                            aria-label="Volver a todos los servicios"
+                            ref={serviceBackButtonRef}
+                            onClick={() => setActiveService(null)}
+                          >
+                            <ArrowLeft size={19} aria-hidden="true" />
+                            <span>Volver a servicios</span>
+                          </button>
+                          <span>{String(activeService + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
+                        </div>
+                        <div className="service-detail__icon-nav" role="group" aria-label="Navegar por servicios">
+                          {services.map((item, index) => {
+                            const ServiceIcon = item.icon;
+                            const isSelected = index === activeService;
+                            return (
+                              <button
+                                className={isSelected ? "service-detail__icon-button service-detail__icon-button--active" : "service-detail__icon-button"}
+                                key={item.title}
+                                type="button"
+                                aria-label={`Ver ${item.title}`}
+                                aria-pressed={isSelected}
+                                title={item.title}
+                                onClick={() => setActiveService(index)}
+                              >
+                                <ServiceIcon size={21} strokeWidth={1.5} aria-hidden="true" />
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <h3>{service.title}</h3>
+                        <p>{service.detail}</p>
+                        <div className="service-detail__footer">
+                          <Link className="button button--gold button--small" href="#contacto">Cotizar servicio</Link>
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      className="service-detail__arrow service-detail__arrow--next"
+                      type="button"
+                      aria-label="Siguiente servicio"
+                      onClick={() => setActiveService((current) => current === null ? null : (current + 1) % services.length)}
+                    >
+                      <ChevronRight size={25} aria-hidden="true" />
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
           </div>
         </section>
