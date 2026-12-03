@@ -4,7 +4,7 @@ type BrandProps = { light?: boolean; compact?: boolean };
 
 export function Brand({ light = false, compact = false }: BrandProps) {
   return (
-    <Link href="#inicio" className={`brand ${light ? "brand--light" : ""}`} aria-label="Vértice 360, inicio">
+    <Link href="#inicio" className={`brand ${light ? "brand--light" : ""}`} aria-label="Vértice Seguridad, inicio">
       <span className="brand__symbol" aria-hidden="true">
         <svg viewBox="0 0 64 64" role="img">
           <circle cx="32" cy="32" r="28" />
@@ -15,7 +15,7 @@ export function Brand({ light = false, compact = false }: BrandProps) {
       </span>
       {!compact && (
         <span className="brand__wordmark">
-          <strong>VÉRTICE <i>360</i></strong>
+          <strong>VÉRTICE SEGURIDAD</strong>
           <small>SEGURIDAD PRIVADA</small>
         </span>
       )}

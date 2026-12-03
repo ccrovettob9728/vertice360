@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tudominio.cl";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.verticeseguridad.cl";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "VÉRTICE 360 | Seguridad privada en Coquimbo y zona norte",
-    template: "%s | VÉRTICE 360",
+    default: "VÉRTICE SEGURIDAD | Seguridad privada en Coquimbo y zona norte",
+    template: "%s | VÉRTICE SEGURIDAD",
   },
   description:
     "Soluciones de seguridad privada para empresas, industrias y comunidades. Guardias, supervisión móvil, rondas preventivas y asesoría en seguridad en la Región de Coquimbo y zona norte de Chile.",
-  applicationName: "VÉRTICE 360",
+  applicationName: "VÉRTICE SEGURIDAD",
   keywords: [
     "seguridad privada Coquimbo",
     "empresa de seguridad La Serena",
@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CL",
     url: siteUrl,
-    siteName: "VÉRTICE 360",
-    title: "VÉRTICE 360 | Seguridad privada con cobertura integral",
+    siteName: "VÉRTICE SEGURIDAD",
+    title: "VÉRTICE SEGURIDAD | Seguridad privada con cobertura integral",
     description: "Protección estratégica para personas, activos e instalaciones.",
-    images: [{ url: "/og-cover.jpg", width: 1200, height: 630, alt: "VÉRTICE 360 Seguridad Privada" }],
+    images: [{ url: "/og-cover.jpg", width: 1200, height: 630, alt: "VÉRTICE SEGURIDAD Seguridad Privada" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VÉRTICE 360 | Seguridad privada",
+    title: "VÉRTICE SEGURIDAD | Seguridad privada",
     description: "Precisión, principios y cobertura integral.",
     images: ["/og-cover.jpg"],
   },
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SecurityService",
-    name: "VÉRTICE 360",
+    name: "VÉRTICE SEGURIDAD",
     description:
       "Servicios de seguridad privada, guardias, supervisión móvil, rondas preventivas y asesoría en seguridad.",
     areaServed: [

@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
-const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contacto@tudominio.cl";
+const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contacto@verticeseguridad.cl";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);

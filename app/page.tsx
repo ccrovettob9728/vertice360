@@ -46,7 +46,7 @@ const services = [
 const technology = [
   { icon: Cctv, title: "Cámaras de Vigilancia", text: "Cobertura estratégica con evaluación del entorno." },
   { icon: MonitorCog, title: "Centro de Control", text: "Supervisión centralizada y trazabilidad operativa." },
-  { icon: RadioTower, title: "Monitoreo 360°", text: "Información de terreno y alertas en tiempo real." },
+  { icon: RadioTower, title: "Monitoreo Integral", text: "Información de terreno y alertas en tiempo real." },
 ];
 
 const companies = [
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="hero__scroll-fade" aria-hidden="true" />
           <div className="container hero__content">
             <div className="hero__copy">
-              <h1>Vértice 360  Seguridad<br />Privada Integral</h1>
+              <h1>Vértice Seguridad<br />Privada Integral</h1>
               <p className="hero__lead">Protección, control y visión integral para su empresa y tranquilidad.</p>
               <div className="hero__actions">
                 <Link className="button button--gold" href="#contacto">Contratar Servicios</Link>
@@ -181,7 +181,7 @@ export default function Home() {
                           height={800}
                           sizes="(min-width: 701px) 42vw, 100vw"
                         />
-                        <span>VÉRTICE 360 · SERVICIOS</span>
+                        <span>VÉRTICE SEGURIDAD · SERVICIOS</span>
                       </div>
                       <div className="service-detail__content">
                         <div className="service-detail__topline">
@@ -253,7 +253,7 @@ export default function Home() {
 
         <section className="why-section" id="nosotros">
           <div className="container">
-            <h2>Por Qué Elegir Vértice 360</h2>
+            <h2>Por Qué Elegir Vértice Seguridad</h2>
             <div className="why-stats">
               <div><strong>99%</strong><span>Clientes Satisfechos</span></div>
               <div><strong>+500</strong><span>Guardias Acreditados</span></div>
@@ -274,8 +274,8 @@ export default function Home() {
               <ContactForm />
               <div className="contact__details">
                 <div><MapPin size={24} /><span><small>Ubicación</small><strong>La Serena / Santiago, Chile</strong></span></div>
-                <div><Headset size={24} /><span><small>Teléfono / WhatsApp</small><strong>+56 9 9085 9471</strong></span></div>
-                <div><ArrowUpRight size={24} /><span><small>Email</small><strong>contacto@vertice360.cl</strong></span></div>
+                <div><Headset size={24} /><span><small>Teléfono / WhatsApp</small><strong>+56 9 2099 0951</strong></span></div>
+                <div><ArrowUpRight size={24} /><span><small>Email</small><strong>contacto@verticeseguridad.cl</strong></span></div>
               </div>
             </div>
           </div>
@@ -310,9 +310,9 @@ export default function Home() {
         <div className="container footer__top">
           <div><Brand light /><p>Precisión, principios y cobertura integral para la protección de personas, activos e instalaciones.</p></div>
           <div className="footer__nav"><span>EXPLORA</span><Link href="#nosotros">Nosotros</Link><Link href="#servicios">Servicios</Link><Link href="#tecnologia">Tecnología</Link><Link href="#contacto">Contacto</Link></div>
-          <div className="footer__nav"><span>INFORMACIÓN</span><p>VÉRTICE 360 es una marca comercial de Seguridad Profesional del Norte SpA.</p><p>Región de Coquimbo · Chile</p></div>
+          <div className="footer__nav"><span>INFORMACIÓN</span><p>VÉRTICE SEGURIDAD es una marca comercial de Seguridad Profesional del Norte SpA.</p><p>Región de Coquimbo · Chile</p></div>
         </div>
-        <div className="container footer__bottom"><span>© {new Date().getFullYear()} VÉRTICE 360 · SEGURIDAD PRIVADA</span><span>PRECISIÓN · PRINCIPIOS · COBERTURA INTEGRAL</span></div>
+        <div className="container footer__bottom"><span>© {new Date().getFullYear()} VÉRTICE SEGURIDAD · SEGURIDAD PRIVADA</span><span>PRECISIÓN · PRINCIPIOS · COBERTURA INTEGRAL</span></div>
       </footer>
       <WhatsAppButton />
     </>
