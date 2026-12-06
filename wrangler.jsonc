@@ -1,8 +1,14 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "vertice-seguridad",
+  "name": "vertice360",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out"
-  }
+  },
+  "send_email": [
+    {
+      "name": "WORK_WITH_US_EMAIL",
+      "destination_address": "contacto@verticeseguridad.cl"
+    }
+  ]
 }

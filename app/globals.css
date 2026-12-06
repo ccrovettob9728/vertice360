@@ -152,6 +152,28 @@ button, input, select, textarea { font: inherit; }
 .contact__details small { color: #778294; font-size: 11px; }
 .contact__details strong { margin-top: 3px; color: var(--ink); font-size: 14px; }
 
+.work-section { padding: 58px 0 64px; background: linear-gradient(135deg, #10243d, #09172b); color: #fff; }
+.work-section .container { display: grid; gap: 30px; }
+.work-section__intro > span { color: var(--gold-light); font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+.work-section__intro h2 { margin: 8px 0 12px; font-family: var(--font-display); font-size: 32px; line-height: 1.15; }
+.work-section__intro p { max-width: 520px; margin: 0; color: #c8d2de; line-height: 1.7; }
+.work-form { padding: 22px; border: 1px solid #ffffff1c; border-radius: 6px; background: #fff; color: var(--ink); }
+.work-form__grid { display: grid; gap: 12px; }
+.work-form label { display: block; color: #3d4a5e; font-size: 12px; font-weight: 700; }
+.work-form input, .work-form textarea { width: 100%; min-height: 48px; margin-top: 6px; padding: 11px 12px; border: 1px solid #ccd4dc; border-radius: 2px; outline: none; background: #fff; color: var(--ink); font-size: 16px; }
+.work-form textarea { min-height: 100px; margin-bottom: 12px; resize: vertical; }
+.work-form input:focus, .work-form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #c59b6820; }
+.work-form__file { padding: 14px; border: 1px dashed #abb6c4; border-radius: 4px; background: #f8fafb; }
+.work-form__file > span { display: flex; align-items: center; gap: 8px; }
+.work-form__file input { padding: 7px 0; border: 0; background: transparent; }
+.work-form__file small { display: block; margin-top: 4px; color: #7d8795; font-size: 10px; font-weight: 500; }
+.work-form .button { width: 100%; margin-top: 14px; }
+.work-form .button:disabled { cursor: wait; opacity: .65; }
+.work-form__success, .work-form__error { display: flex; align-items: center; gap: 7px; margin: 12px 0 0; font-size: 12px; }
+.work-form__success { color: #477657; }
+.work-form__error { color: #b23a3a; }
+.work-form__legal { margin: 10px 0 0; color: #7d8795; font-size: 10px; }
+
 .companies-section { padding: 46px 0 50px; overflow: hidden; background: #fff; }
 .companies-section h2 { margin: 0 0 26px; color: var(--ink); text-align: center; font-family: var(--font-display); font-size: 28px; line-height: 1.15; letter-spacing: -.035em; }
 .companies-carousel { overflow: hidden; }
@@ -234,6 +256,12 @@ button, input, select, textarea { font: inherit; }
   .contact-form input, .contact-form select, .contact-form textarea { font-size: 14px; }
   .contact__details { padding-top: 8px; }
   .contact__details strong { font-size: 13px; }
+
+  .work-section { padding: 72px 0 76px; }
+  .work-section .container { grid-template-columns: .85fr 1.15fr; align-items: center; gap: 70px; }
+  .work-section__intro h2 { font-size: 38px; }
+  .work-form { padding: 28px; }
+  .work-form__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
 
   .footer { padding: 42px 0 16px; }
   .footer__top { grid-template-columns: 1.3fr .7fr 1fr; gap: 70px; padding-bottom: 38px; }

@@ -11,6 +11,7 @@ import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Brand } from "@/components/Brand";
+import { WorkWithUsForm } from "@/components/WorkWithUsForm";
 
 const services = [
   {
@@ -278,6 +279,17 @@ export default function Home() {
                 <div><ArrowUpRight size={24} /><span><small>Email</small><strong>contacto@verticeseguridad.cl</strong></span></div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="work-section" id="trabaja-con-nosotros">
+          <div className="container">
+            <div className="work-section__intro">
+              <span>SUMA TU TALENTO</span>
+              <h2>Trabaja con nosotros</h2>
+              <p>Si quieres formar parte de VÉRTICE SEGURIDAD, envíanos tu correo y adjunta tu currículum o documentos de presentación.</p>
+            </div>
+            <WorkWithUsForm />
           </div>
         </section>
 

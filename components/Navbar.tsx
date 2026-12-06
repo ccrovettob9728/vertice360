@@ -11,6 +11,7 @@ const links = [
   ["Nosotros", "#nosotros"],
   ["Tecnología", "#tecnologia"],
   ["Contacto", "#contacto"],
+  ["Trabaja con nosotros", "#trabaja-con-nosotros"],
 ];
 
 export function Navbar() {
