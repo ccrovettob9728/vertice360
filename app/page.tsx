@@ -122,7 +122,7 @@ export default function Home() {
           <div className="container hero__content">
             <div className="hero__copy">
               <h1>Vértice Seguridad<br />Privada Integral</h1>
-              <p className="hero__lead">Protección, control y visión integral para su empresa y tranquilidad.</p>
+              <p className="hero__lead">Protección, control, visión integral y tranquilidad para su empresa..</p>
               <div className="hero__actions">
                 <Link className="button button--gold" href="#contacto">Contratar Servicios</Link>
               </div>
@@ -264,6 +264,16 @@ export default function Home() {
               <div><ShieldCheck size={42} /><span>OS10<br /><small>Carabineros de Chile</small></span></div>
               <div><BadgeCheck size={42} /><span>IEQ<br /><small>Certificación Operativa</small></span></div>
               <div><Siren size={42} /><span>ISO 9001<br /><small>Calidad de Servicio</small></span></div>
+              <div className="certifications__item--sdp">
+                <Image
+                  className="certifications__logo"
+                  src="/certifications/sdp.png"
+                  alt="Subsecretaría de Prevención del Delito - Gobierno de Chile"
+                  width={54}
+                  height={48}
+                />
+                <span>SDP<br /><small>Subsecretaría de Prevención del Delito</small></span>
+              </div>
             </div>
           </div>
         </section>

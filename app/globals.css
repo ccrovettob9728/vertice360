@@ -129,6 +129,7 @@ button, input, select, textarea { font: inherit; }
 .why-stats span { margin-top: 9px; color: #687487; font-size: 14px; }
 .certifications { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
 .certifications div { display: flex; align-items: center; gap: 9px; color: #1c6b67; }
+.certifications__logo { flex: 0 0 auto; width: 54px; height: 48px; border-radius: 6px; object-fit: contain; box-shadow: 0 2px 8px #0c1a321a; }
 .certifications span { color: var(--ink); font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.1; }
 .certifications small { color: #738092; font-family: var(--font-body); font-size: 9px; font-weight: 500; }
 
@@ -248,7 +249,7 @@ button, input, select, textarea { font: inherit; }
   .why-stats { grid-template-columns: repeat(3, 1fr); max-width: 760px; }
   .why-stats div { border-right: 1px solid var(--line); }
   .why-stats div:last-child { border-right: 0; }
-  .certifications { gap: 70px; }
+  .certifications { gap: clamp(28px, 4vw, 56px); }
 
   .contact-section { padding: 58px 0 64px; }
   .contact-grid { grid-template-columns: 1.15fr .85fr; gap: 50px; max-width: 900px; margin-inline: auto; align-items: start; }
